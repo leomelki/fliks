@@ -1,5 +1,39 @@
 # Changelog
 
+## [7.5.0](https://github.com/fliks-app/fliks/compare/v7.4.0...v7.5.0) (2026-12-01)
+
+
+### Features
+
+* acquisition rows shared by every kind, and replacing a download in flight ([#3258](https://github.com/fliks-app/fliks/issues/3258)) ([2fa2b41](https://github.com/fliks-app/fliks/commit/2fa2b41ec97155394ff20bfcbdc326108495fbe7))
+* **activity:** add the unified activity page ([#3270](https://github.com/fliks-app/fliks/issues/3270)) ([6bb1cad](https://github.com/fliks-app/fliks/commit/6bb1cad79c5a4295ec382989163103f18718d32c))
+* **android:** update the sideload APK from the GitHub release ([#3242](https://github.com/fliks-app/fliks/issues/3242)) ([a42aabf](https://github.com/fliks-app/fliks/commit/a42aabf56919baf402d9a883e82583e91dec1496))
+* **client:** open subtitle generation from audio in a dialog ([#3255](https://github.com/fliks-app/fliks/issues/3255)) ([4d16bbb](https://github.com/fliks-app/fliks/commit/4d16bbb88b5d39b6637b9d13a2205e958a2a89f6))
+* **libraries:** show the libraries as a table with size and order ([#3287](https://github.com/fliks-app/fliks/issues/3287)) ([275594d](https://github.com/fliks-app/fliks/commit/275594dce9f2a05bd957fd075686f4b2150238ca))
+* **optimize:** run optimize and karaoke on tasks with encode, step and fact tables ([#3261](https://github.com/fliks-app/fliks/issues/3261)) ([81ef499](https://github.com/fliks-app/fliks/commit/81ef499f2f402039af76859030901d589543e53c))
+* **plugins:** add library-ingest-from host functions with an ingest origin ([#3253](https://github.com/fliks-app/fliks/issues/3253)) ([6ae310a](https://github.com/fliks-app/fliks/commit/6ae310a0e27f86861326a070aa67eaffd26485ce))
+* **plugins:** split the plugins page into installed and catalogue tabs ([#3268](https://github.com/fliks-app/fliks/issues/3268)) ([45ebeff](https://github.com/fliks-app/fliks/commit/45ebeff6926f81f5884cbc60ca5154c9e41998ce))
+* **settings:** move the ffmpeg budget to the engine page ([#3272](https://github.com/fliks-app/fliks/issues/3272)) ([5825338](https://github.com/fliks-app/fliks/commit/5825338238feba08d6c0f99d76febaaa9837c977))
+* **tasks:** add the unified task table, dispatcher and /api/tasks ([#3256](https://github.com/fliks-app/fliks/issues/3256)) ([fa0ce15](https://github.com/fliks-app/fliks/commit/fa0ce1565c019109cd19bdaaea0253d8666b4a88))
+* **tasks:** move the book, subtitle, lyrics and send queues onto the task table ([#3263](https://github.com/fliks-app/fliks/issues/3263)) ([f6a0596](https://github.com/fliks-app/fliks/commit/f6a0596a88f7aa3d89bc47277a3f07c0d0c56397))
+* **tasks:** move the import family onto the task table ([#3264](https://github.com/fliks-app/fliks/issues/3264)) ([4b99428](https://github.com/fliks-app/fliks/commit/4b99428f9e5f2b9d1ec8a21cd8fa6d4639464a68))
+* **tasks:** move the media and engine kinds onto the task table ([#3259](https://github.com/fliks-app/fliks/issues/3259)) ([f2aa432](https://github.com/fliks-app/fliks/commit/f2aa43265adf22b9295f88be7f47cf30c38f5063))
+* **tasks:** move the scheduler family onto the task table ([#3262](https://github.com/fliks-app/fliks/issues/3262)) ([281c3ba](https://github.com/fliks-app/fliks/commit/281c3bab1afe20935a95d0d1d51a983a3af93948))
+* **updater:** show each app only the release notes of its own changes ([#3249](https://github.com/fliks-app/fliks/issues/3249)) ([f6b4a7f](https://github.com/fliks-app/fliks/commit/f6b4a7f9c02ecf50cd71d8d2b77304ddba75f5f0))
+
+
+### Bug Fixes
+
+* **ci:** skip the amazon upload while the previous edit is in REVIEW ([#3239](https://github.com/fliks-app/fliks/issues/3239)) ([8bff571](https://github.com/fliks-app/fliks/commit/8bff57135715c88f8289b161b6c2c8185e90e4c1))
+* **client:** build the visible cards when a scroller's list is swapped ([#3252](https://github.com/fliks-app/fliks/issues/3252)) ([b92796a](https://github.com/fliks-app/fliks/commit/b92796a2764e1d470a0dfffcb371616af8ba7f68))
+* **client:** no toast on a failed release search, pad the modal error on mobile ([#3244](https://github.com/fliks-app/fliks/issues/3244)) ([b7e28a0](https://github.com/fliks-app/fliks/commit/b7e28a019fdcb4627e27e7fd1283303a306b2a9f))
+* **client:** wrap long error codes in the update banner ([#3245](https://github.com/fliks-app/fliks/issues/3245)) ([f5923a8](https://github.com/fliks-app/fliks/commit/f5923a8955d80843ee5853c26ed15a5bfe0d1279))
+* **engine:** show the engine's own automatic ffmpeg budget ([#3275](https://github.com/fliks-app/fliks/issues/3275)) ([5f6d0eb](https://github.com/fliks-app/fliks/commit/5f6d0eb8cf2264d09d9d684e4041c6b20b556fbf))
+* **queue:** ask workers for a new hello when optimize settings change ([#3271](https://github.com/fliks-app/fliks/issues/3271)) ([9251d60](https://github.com/fliks-app/fliks/commit/9251d603efac44b55b36418fe816932721e8f25d))
+* **settings:** move API key creation into a modal and fix readability ([#3251](https://github.com/fliks-app/fliks/issues/3251)) ([491c780](https://github.com/fliks-app/fliks/commit/491c780186168d8564679f73d346237b477e4546))
+* **subtitles:** open the provider breaker on an off-origin redirect ([#3266](https://github.com/fliks-app/fliks/issues/3266)) ([c4e4876](https://github.com/fliks-app/fliks/commit/c4e4876d8167cf5bb9fb3c312fb48e836568924a))
+* **subtitles:** reach supersubtitles on feliratok.eu ([#3265](https://github.com/fliks-app/fliks/issues/3265)) ([a620517](https://github.com/fliks-app/fliks/commit/a620517789a7805814a53a19130d752d2981ce03))
+
 ## [7.4.0](https://github.com/fliks-app/fliks/compare/v7.3.1...v7.4.0) (2026-11-30)
 
 
