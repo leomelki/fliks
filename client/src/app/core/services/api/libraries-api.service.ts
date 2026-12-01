@@ -75,6 +75,8 @@ export const DEFAULT_METADATA_PROFILE: MetadataProfile = {
   statuses: ['official'],
 };
 
+export type WatchMode = 'off' | 'auto' | 'notifications' | 'polling';
+
 export interface Library {
   id: number;
   name: string;
@@ -91,6 +93,10 @@ export interface Library {
   optimizeProfileId: number | null;
   optimizeNewFiles: boolean;
   allowRename: boolean;
+  watchMode: WatchMode;
+  watchPollSeconds: number;
+  watchSettleSeconds: number;
+  watchUserId: number | null;
   /** Set for a library of albums: the stored profile, else the default. */
   metadataProfile?: MetadataProfile | null;
   /** First folder, kept for older clients: `folders` is the list. */
@@ -116,6 +122,9 @@ export interface CreateLibraryBody {
   optimizeProfileId?: number | null;
   optimizeNewFiles?: boolean;
   allowRename?: boolean;
+  watchMode?: WatchMode;
+  watchPollSeconds?: number;
+  watchSettleSeconds?: number;
   metadataProfile?: MetadataProfile | null;
   path?: string;
   userIds?: number[];
@@ -125,6 +134,24 @@ export type UpdateLibraryBody = Partial<Omit<CreateLibraryBody, 'userIds'>> & {
   /** Zero-based index in the library list. */
   position?: number;
 };
+
+export interface WatchFolderStatus {
+  folderId: number;
+  path: string;
+  detector: 'notifications' | 'polling' | 'unavailable' | 'attention';
+  reason?: string;
+  pending: number;
+  lastWalkMs: number;
+  /** Removals waiting for an admin's confirmation: the paths, or only their count. */
+  attention?: { removals: string[] | number };
+}
+
+/** `GET /api/libraries/{id}/watch`. */
+export interface LibraryWatch {
+  mode: WatchMode;
+  userId: number | null;
+  folders: WatchFolderStatus[];
+}
 
 @Injectable({ providedIn: 'root' })
 export class LibrariesApiService {
@@ -151,6 +178,14 @@ export class LibrariesApiService {
 
   get(id: number) {
     return firstValueFrom(this.http.get<Library>(`/api/libraries/${id}`));
+  }
+
+  watch(id: number) {
+    return firstValueFrom(this.http.get<LibraryWatch>(`/api/libraries/${id}/watch`));
+  }
+
+  confirmWatch(id: number) {
+    return firstValueFrom(this.http.post<void>(`/api/libraries/${id}/watch/confirm`, {}));
   }
 
   create(body: CreateLibraryBody) {

@@ -46,6 +46,7 @@ export class LibraryDetailComponent implements OnInit {
   readonly state = inject(LibraryDetailState);
   private readonly versions = inject(ServerVersionService);
   readonly optimize = computed(() => this.versions.supports(SERVER_SINCE.optimize));
+  readonly watch = computed(() => this.versions.supports(SERVER_SINCE.libraryWatch));
 
   async ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
